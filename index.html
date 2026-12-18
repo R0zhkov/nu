@@ -8,7 +8,32 @@ header{height:100px;border-bottom:1px solid #ffffff40}header img,footer img{widt
 section{padding:8vw var(--pad)}#services{background:var(--paper);color:#161413;display:grid;grid-template-columns:37% 1fr;gap:7vw}section img{width:100%;height:100%;object-fit:cover;min-height:320px}h2{font-size:clamp(46px,6vw,110px);letter-spacing:-.065em;line-height:1;margin:0 0 40px}.row{border-top:1px solid #19171544;font-size:clamp(21px,2.1vw,44px);padding:22px 0;letter-spacing:-.03em}.row b{font-size:28px}p{line-height:1.55;margin:22px 0 30px}#contact h2{margin:35px 0}#contact p{font-size:26px}footer{margin:0 var(--pad);padding:35px 0;border-top:1px solid #fff4;gap:26px;flex-wrap:wrap}footer a:first-child{margin-right:auto}
 @media(max-width:800px){nav{display:none}header{height:78px}header img,footer img{width:110px}header .btn{font-size:13px;padding:0 14px;gap:10px;height:40px}main:before{left:0;background-position:46% top}main:after{background:linear-gradient(#0009,transparent 24%,#100e0d55 42%,#100e0df5 87%)}.hero{margin:auto 0 0;padding:30svh 0 38px}h1{font-size:25vw;margin-top:.26em;margin-bottom:.35em}.label{font-size:10px;letter-spacing:1.5px}.base{flex-wrap:wrap;gap:18px;padding:24px 0;font-size:15px}.base a:last-child{display:none}.base a:first-child{width:100%}#services{display:flex;flex-direction:column-reverse}section{padding:64px var(--pad)}section img{height:56vw;min-height:0}footer{font-size:14px;gap:14px}.hero .btn{height:54px}#contact p{font-size:22px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
+@media (prefers-reduced-motion: no-preference) {
+  main { overflow:clip }
+  @keyframes settle { from { transform:scale(1.055) } }
+  @keyframes rise { from { transform:translateY(22px) } to { transform:none } }
+  @keyframes whiskers {
+    0% { opacity:0; transform:scale(.5) rotate(-14deg) }
+    65% { transform:scale(1.08) rotate(4deg) }
+    100% { transform:none }
+  }
+  main:before { transform-origin:65% 30%; animation:settle 2.4s ease-out backwards }
+  .hero .label,h1,.hero .btn,.base { animation:rise .65s cubic-bezier(.2,.7,.25,1) backwards }
+  h1 { animation-delay:.08s }
+  h1 svg { animation:whiskers .55s .42s backwards }
+  .hero .btn { animation-delay:.2s }
+  .base { animation-delay:.28s }
+  .btn b,.row b { transition:transform .24s }
+  .btn:active { transform:scale(.97) }
+  @media (hover:hover) {
+    .btn:hover b,.row:hover b { transform:translate(4px,-4px) }
+    .row:hover { padding-left:10px }
+    h1 svg:hover { transform:rotate(-8deg) }
+    h1 svg { transition:transform .25s }
+  }
+  .entered { animation:rise .52s ease-out }
+}
+@media (prefers-reduced-motion:reduce) { a { transition:none } }</style>
 <main id="top">
 <header><a href="#top"><img src="assets/logo.png" alt="Носи Усы"></a><nav><a href="#services">Услуги</a><a href="#contact">Контакты</a><a href="https://t.me/NosiusyCommunity">Комьюнити ↗</a></nav><a class="btn" href="https://n1597965.yclients.com/company/1437061/personal/menu?o=">Записаться <b>↗</b></a></header>
 <div class="hero"><div class="label">Барбершоп в Москве</div>
@@ -20,4 +45,16 @@ section{padding:8vw var(--pad)}#services{background:var(--paper);color:#161413;d
 <a class="row" href="https://n1597965.yclients.com/company/1437061/personal/menu?o=">Мужская стрижка <b>↗</b></a><a class="row" href="https://n1597965.yclients.com/company/1437061/personal/menu?o=">Борода и усы <b>↗</b></a><a class="row" href="https://n1597965.yclients.com/company/1437061/personal/menu?o=">Бритьё <b>↗</b></a>
 <p>Цены, мастера и свободное время доступны при онлайн-записи.</p><a class="btn" href="https://n1597965.yclients.com/company/1437061/personal/menu?o=">Открыть прайс <b>↗</b></a></div></section>
 <section id="contact"><div class="label">Контакты</div><h2>Москва<br>Большая Филёвская, 3к1</h2><p><a href="tel:+79338888148">+7 (933) 888-81-48</a></p><a class="btn" href="https://yandex.ru/maps/-/CLFj5CLb">Как добраться <b>↗</b></a></section>
-<footer><a href="#top"><img src="assets/logo.png" alt="Наверх"></a><a href="https://www.instagram.com/nosiusy.barbershop/">Instagram ↗</a><a href="https://t.me/NosiusyCommunity">Telegram ↗</a></footer></html>
+<footer><a href="#top"><img src="assets/logo.png" alt="Наверх"></a><a href="https://www.instagram.com/nosiusy.barbershop/">Instagram ↗</a><a href="https://t.me/NosiusyCommunity">Telegram ↗</a></footer><script>
+if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion:no-preference)').matches) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('entered');
+      observer.unobserve(entry.target);
+    }
+  });
+  document.querySelectorAll('section img,section h2,.row,section p,section .label').forEach(el => observer.observe(el));
+}
+</script>
+</html>
